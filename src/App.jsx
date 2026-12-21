@@ -31,6 +31,7 @@ import {
   courseSessions,
   fourCs,
   courseIntro,
+  formEndpoint,
 } from './data.js';
 
 // Icons for the 4 C's cards in the About section (same order as fourCs in data.js)
@@ -188,9 +189,49 @@ function Topics() {
   );
 }
 
+
+/* Sends a form's fields to Nana's email through FormSubmit. */
+function useEmailForm(subject) {
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  async function onSubmit(e) {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+    if (data._honey) { setStatus('sent'); return; } // spam bot filled the hidden field
+    setStatus('sending');
+    try {
+      const res = await fetch(formEndpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({ ...data, _subject: subject, _template: 'table', _replyto: data.email }),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok || String(json.success) === 'false') throw new Error(json.message || res.status);
+      setStatus('sent');
+    } catch {
+      setStatus('error');
+    }
+  }
+  return { status, onSubmit };
+}
+
+/* Hidden field that only spam bots fill in. */
+const Honeypot = () => (
+  <input type="text" name="_honey" tabIndex={-1} autoComplete="off" aria-hidden="true" className="honeypot" />
+);
+
+function FormError() {
+  return (
+    <p className="form-error" role="alert">
+      Sorry, that didn't send. Please try again, or email{' '}
+      <a href={`mailto:${links.email}`}>{links.email}</a>.
+    </p>
+  );
+}
+
 /* ---------------- Goal 2: Webcasts ---------------- */
 function Webcasts() {
-  const [sent, setSent] = useState(false);
+  const { status, onSubmit } = useEmailForm('New webcast sign-up');
   return (
     <section className="webcasts" id="webcasts">
       <div className="webcasts__inner">
@@ -225,21 +266,27 @@ function Webcasts() {
           ))}
         </div>
 
-        {sent ? (
+        {status === 'sent' ? (
           <p className="form-thanks">Thank you! You're on the list. We'll email you the Zoom link.</p>
         ) : (
-          <form className="inline-form" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
-            <label className="sr-only" htmlFor="wc-name">First name</label>
-            <input id="wc-name" type="text" placeholder="First name" required />
-            <label className="sr-only" htmlFor="wc-email">Email</label>
-            <input id="wc-email" type="email" placeholder="Email address" required />
-            <label className="sr-only" htmlFor="wc-which">Which webcast</label>
-            <select id="wc-which" defaultValue="both">
-              <option value="both">Both webcasts</option>
-              {webcasts.map((w) => <option key={w.when} value={w.when}>{w.when}</option>)}
-            </select>
-            <button className="btn btn--primary" type="submit">Save My Seat</button>
-          </form>
+          <>
+            <form className="inline-form" onSubmit={onSubmit}>
+              <Honeypot />
+              <label className="sr-only" htmlFor="wc-name">First name</label>
+              <input id="wc-name" name="name" type="text" placeholder="First name" required />
+              <label className="sr-only" htmlFor="wc-email">Email</label>
+              <input id="wc-email" name="email" type="email" placeholder="Email address" required />
+              <label className="sr-only" htmlFor="wc-which">Which webcast</label>
+              <select id="wc-which" name="webcast" defaultValue="Both webcasts">
+                <option value="Both webcasts">Both webcasts</option>
+                {webcasts.map((w) => <option key={w.when} value={w.when}>{w.when}</option>)}
+              </select>
+              <button className="btn btn--primary" type="submit" disabled={status === 'sending'}>
+                {status === 'sending' ? 'Sending…' : 'Save My Seat'}
+              </button>
+            </form>
+            {status === 'error' && <FormError />}
+          </>
         )}
       </div>
     </section>
@@ -330,7 +377,7 @@ function Quote() {
 
 /* ---------------- Contact ---------------- */
 function Contact() {
-  const [sent, setSent] = useState(false);
+  const { status, onSubmit } = useEmailForm('New message from nurturingwithnana.org');
   return (
     <section className="newsletter" id="contact">
       <div className="newsletter__card">
@@ -341,20 +388,24 @@ function Contact() {
           Questions about a course, an idea for a webcast topic, or just want to say hi?
           I read every message.
         </p>
-        {sent ? (
+        {status === 'sent' ? (
           <p className="form-thanks form-thanks--dark">Thank you! Nana will write back soon.</p>
         ) : (
-          <form className="contact-form" onSubmit={(e) => { e.preventDefault(); setSent(true); }}>
-            <label className="sr-only" htmlFor="c-name">Name</label>
-            <input id="c-name" type="text" placeholder="Your name" required />
-            <label className="sr-only" htmlFor="c-email">Email</label>
-            <input id="c-email" type="email" placeholder="Email address" required />
-            <label className="sr-only" htmlFor="c-msg">Message</label>
-            <textarea id="c-msg" rows="4" placeholder="Your message" required />
-            <button className="btn btn--primary" type="submit">
-              <MailIcon width={18} height={18} /> Send
-            </button>
-          </form>
+          <>
+            <form className="contact-form" onSubmit={onSubmit}>
+              <Honeypot />
+              <label className="sr-only" htmlFor="c-name">Name</label>
+              <input id="c-name" name="name" type="text" placeholder="Your name" required />
+              <label className="sr-only" htmlFor="c-email">Email</label>
+              <input id="c-email" name="email" type="email" placeholder="Email address" required />
+              <label className="sr-only" htmlFor="c-msg">Message</label>
+              <textarea id="c-msg" name="message" rows="4" placeholder="Your message" required />
+              <button className="btn btn--primary" type="submit" disabled={status === 'sending'}>
+                <MailIcon width={18} height={18} /> {status === 'sending' ? 'Sending…' : 'Send'}
+              </button>
+            </form>
+            {status === 'error' && <FormError />}
+          </>
         )}
         <ul className="contact__list">
           <li>

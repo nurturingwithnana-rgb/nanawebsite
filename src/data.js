@@ -11,6 +11,10 @@ export const nav = [
   { label: 'Contact', id: 'contact' },
 ];
 
+// Form submissions are emailed by FormSubmit (formsubmit.co). The very first
+// submission sends an activation email to this address; click "Activate Form" in it.
+export const formEndpoint = 'https://formsubmit.co/ajax/nurturingwithnana@gmail.com';
+
 export const links = {
   email: 'nurturingwithnana@gmail.com',
   instagram: 'https://www.instagram.com/nurturingwithnana/',
