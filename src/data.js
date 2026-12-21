@@ -34,6 +34,15 @@ export const links = {
 // Put that link in the matching Instagram post or bio.
 export const topics = [
   {
+    slug: 'first-teacher',
+    tag: 'Teaching',
+    title: "Parents are a child's first teacher",
+    summary: "Long before any classroom, children learn at home. Nana shares why you are your child's first teacher.",
+    video: 'https://photos.app.goo.gl/cm7fUDueajMbQRSj7',
+    print: '#',
+    color: 'var(--tan-soft)',
+  },
+  {
     slug: 'bedtime',
     tag: 'Routines',
     title: 'Peaceful bedtimes in a busy house',
