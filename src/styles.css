@@ -902,3 +902,4 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--c
 .form-error a { color: inherit; }
 .btn[disabled] { opacity: .7; cursor: wait; }
 .newsletter .form-error { color: var(--ink); }
+.webcasts .form-error { color: #fff; }
