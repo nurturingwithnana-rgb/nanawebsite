@@ -1,0 +1,7 @@
+.preview-server.log
+dist
+node_modules
+preview-*.png
+
+# Original family photos (kept private; the site uses the edited versions in src/assets)
+photos-original/
