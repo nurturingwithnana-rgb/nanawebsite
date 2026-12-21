@@ -1,0 +1,8 @@
+{
+  // Cloudflare settings: serve the built site (the dist folder) as static files.
+  "name": "nanawebsite",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

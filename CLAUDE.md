@@ -8,12 +8,12 @@ Use a short, plain commit message describing the change.
 ## Updating the live site
 After making any change, ask the user: "Do you want to update the live site?"
 They answer yes or no. Only on "yes":
-1. `npx vite build`, then `touch dist/.nojekyll`.
-2. Copy `dist/` into a fresh folder, `git init -b gh-pages`, commit, and
-   force-push it to the `gh-pages` branch of the repo. GitHub Pages serves that
-   branch at https://nurturingwithnana-rgb.github.io/nanawebsite/
+1. `npm run build` to check it builds.
+2. `git push origin main:live`. The live site is hosted on Cloudflare
+   (worker "nanawebsite", settings in `wrangler.jsonc`), which deploys the
+   `live` branch. `main` is only the saved work and is never deployed.
 3. Also update the private claude.ai preview page in `.preview-artifact.json`.
-On "no", leave the live site as it is.
+On "no", leave the `live` branch as it is.
 GitHub is still updated after every change, as above.
 
 ## Privacy
