@@ -34,6 +34,15 @@ export const links = {
 // Put that link in the matching Instagram post or bio.
 export const topics = [
   {
+    slug: 'meet-nana',
+    tag: 'About Nana',
+    title: 'Getting to know Nana',
+    summary: 'Meet Nana in this short video introduction.',
+    video: 'https://youtube.com/shorts/a4Y1e6JmKyo',
+    print: '#',
+    color: 'var(--blush)',
+  },
+  {
     slug: 'first-teacher',
     tag: 'Teaching',
     title: "Parents are a child's first teacher",
@@ -41,15 +50,6 @@ export const topics = [
     video: 'https://photos.app.goo.gl/cm7fUDueajMbQRSj7',
     print: '#',
     color: 'var(--tan-soft)',
-  },
-  {
-    slug: 'bedtime',
-    tag: 'Routines',
-    title: 'Peaceful bedtimes in a busy house',
-    summary: 'The simple wind-down routine that got eight kids to sleep (most nights).',
-    video: 'https://youtube.com/shorts/a4Y1e6JmKyo',
-    print: '#',
-    color: 'var(--blush)',
   },
   {
     slug: 'dinner-jobs',
