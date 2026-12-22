@@ -111,7 +111,7 @@ export const webcasts = [
     when: 'January 28, 2027',
     date: 'Thursday · 7:00 pm Mountain Time',
     otherZones: '9 pm Eastern · 8 pm Central · 6 pm Pacific',
-    topic: 'Helping Children Make Choices',
+    topic: 'Helping Children Make Choices, Part\u00a01',
   },
   {
     season: 'Fall',

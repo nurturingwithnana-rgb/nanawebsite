@@ -16,7 +16,7 @@ export default function Header() {
     <header className="site-header">
       <div className="topbar">
         <p className="topbar__msg">
-          Free webcast Jan 28, 7 pm MT: "Helping Children Make Choices," <a href="#webcasts">save your seat</a>
+          Free webcast Jan 28, 7 pm MT: "Helping Children Make Choices, Part&nbsp;1," <a href="#webcasts">save your seat</a>
         </p>
         <ul className="topbar__social">
           {socials.map(({ label, href, Icon }) => (
