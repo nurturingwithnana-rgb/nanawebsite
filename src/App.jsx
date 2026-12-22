@@ -114,11 +114,6 @@ function About() {
             that will solve everything, I suggest learning true principles that can help guide
             you in each new situation. Here are some of the true principles that have helped me.
           </p>
-          <p>
-            Now I share what worked (and what didn't) so you can parent with more joy and
-            less worry. Here you'll find short videos, printable guides, free webcasts and
-            small, friendly courses.
-          </p>
           <a className="text-link" href="#contact">Say hello <ArrowIcon /></a>
         </div>
         <div className="pillars__grid">
